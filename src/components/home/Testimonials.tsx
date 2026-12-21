@@ -17,12 +17,12 @@ const FoundingClientOffer: React.FC = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="text-center mb-10">
                     <h2 className="text-sm font-bold tracking-[0.2em] text-secondary uppercase mb-4">Limited Availability</h2>
-                    <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">Become a Founding Client</h3>
+                    <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">Offer for New Clients</h3>
                 </div>
 
                 <div className="max-w-4xl mx-auto bg-white/5 border border-white/10 rounded-[2rem] p-8 sm:p-12 md:p-16 text-center shadow-2xl">
                     <p className="text-base sm:text-lg md:text-xl text-surface/80 leading-relaxed mb-10">
-                        We are currently accepting a small number of founding client projects at preferential rates. If you are a business looking for a modern website, AI chatbot, or automation tool — get in touch now. You will receive our full attention, a professional result, and a price that reflects the fact that we are building a long-term relationship, not just completing a transaction.
+                        We are taking on a small number of new client projects at preferential rates. If you are a business looking for a modern website, AI chatbot, or automation tool — get in touch now. You will receive our full attention, a professional result, and a price that reflects the fact that we are building a long-term relationship, not just completing a transaction.
                     </p>
 
                     <Link

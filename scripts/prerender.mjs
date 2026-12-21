@@ -1,20 +1,25 @@
-// Postbuild prerender: generate a static HTML file per route with unique
-// <title>, description, canonical and social tags baked into the HTML so
-// search engines see correct, non-duplicate metadata before JavaScript runs.
+// Postbuild prerender: generate a static HTML file per route with the page's
+// real content inside #root, plus a unique <title>, description, canonical and
+// social tags, so search engines see the finished page before JavaScript runs.
 //
-// Runs after `vite build`. Uses dist/index.html as the template and writes
-// dist/<route>/index.html for each non-home route. The home route keeps the
-// original dist/index.html (already has the correct homepage meta).
+// Runs after `vite build` (the browser bundle, in dist/) and
+// `vite build --ssr src/entry-server.tsx` (the renderer, in dist-server/).
+// Uses dist/index.html as the template and writes dist/index.html (home),
+// dist/<route>/index.html for every other route and dist/404.html.
 //
 // Also writes dist/sitemap.xml from the same route list, so every page that
 // gets prerendered is automatically listed in the sitemap.
+//
+// When you add a page: add its <Route> in src/App.tsx AND an entry in `routes`
+// below, or it will be served as a 404.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
+const SERVER_DIST = join(ROOT, 'dist-server');
 const SITE = 'https://infonixsolutions.co.uk';
 const SUFFIX = ' | Infonix Solutions';
 const DEFAULT_IMAGE = `${SITE}/sketch-hero.png`;
@@ -24,6 +29,12 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10);
 // Blog posts carry `article` (published date + headline/description used in
 // the BlogPosting structured data — keep in sync with blogPostingJsonLd calls).
 const routes = {
+    'web-design-chester': {
+        title: 'Web Design in Chester from £399',
+        description:
+            'Website design in Chester from £399: fast, mobile-friendly websites for Chester and Cheshire businesses, from a team at Chester Business Park. Free quote.',
+        priority: 0.9,
+    },
     services: {
         title: 'Software, Web & Automation Services',
         description:
@@ -157,6 +168,38 @@ const articleJsonLd = (path, meta) => {
 };
 
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
+const ROOT_DIV = '<div id="root"></div>';
+if (!template.includes(ROOT_DIV)) {
+    throw new Error(`dist/index.html has no empty ${ROOT_DIV} to fill`);
+}
+
+const { render } = await import(pathToFileURL(join(SERVER_DIST, 'entry-server.js')).href);
+
+// Render one URL of the app and put the HTML inside #root. A function replacer
+// keeps any "$" in the page text from being read as a replacement pattern.
+const withBody = async (html, url, route) => {
+    const body = await render(url);
+    if (!body.includes('<main')) {
+        throw new Error(`${route}: rendered HTML has no <main> element`);
+    }
+    return html.replace(ROOT_DIV, () => `<div id="root">${body}</div>`);
+};
+
+// Home: the template already carries the homepage meta.
+writeFileSync(join(DIST, 'index.html'), await withBody(template, '/', '/'));
+console.log('  ✓ /');
+
+// 404 page: served by .htaccess (ErrorDocument) for any unknown address.
+// The URL matches no route, so the app renders its NotFound page.
+{
+    let html = template;
+    const t = esc(`Page Not Found${SUFFIX}`);
+    html = replaceTag(html, /<title>[\s\S]*?<\/title>/, `<title>${t}</title>`, 'title', '404');
+    html = replaceTag(html, /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>\s*/, '', 'canonical', '404');
+    html = replaceTag(html, /<meta\s+name="robots"\s+content="[\s\S]*?"\s*\/?>/, '<meta name="robots" content="noindex, follow" />', 'robots', '404');
+    writeFileSync(join(DIST, '404.html'), await withBody(html, '/__not-found__', '404'));
+    console.log('  ✓ 404.html');
+}
 
 let count = 0;
 for (const [path, meta] of Object.entries(routes)) {
@@ -164,7 +207,7 @@ for (const [path, meta] of Object.entries(routes)) {
     const desc = esc(meta.description);
     const url = `${SITE}/${path}`;
 
-    let html = template;
+    let html = await withBody(template, `/${path}`, path);
     html = replaceTag(html, /<title>[\s\S]*?<\/title>/, `<title>${fullTitle}</title>`, 'title', path);
     html = replaceTag(html, /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/?>/, `<meta name="description" content="${desc}" />`, 'description', path);
     html = replaceTag(html, /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/, `<link rel="canonical" href="${url}" />`, 'canonical', path);
@@ -194,7 +237,10 @@ for (const [path, meta] of Object.entries(routes)) {
     console.log(`  ✓ /${path}`);
 }
 
-console.log(`Prerendered ${count} route(s) with unique static meta.`);
+console.log(`Prerendered home, 404 and ${count} route(s) with page content and unique static meta.`);
+
+// The renderer is only needed at build time; keep it out of the deploy.
+rmSync(SERVER_DIST, { recursive: true, force: true });
 
 // sitemap.xml — home + every prerendered route.
 const urlEntry = (loc, lastmod, changefreq, priority) =>

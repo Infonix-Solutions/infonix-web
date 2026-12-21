@@ -35,9 +35,17 @@ jobs:
           test -f dist/sitemap.xml
           test -f dist/.htaccess
           test -f dist/assets/.htaccess
-          for p in services blog/uk-software-companies-guide blog/failing-business-solutions blog/infonix-solutions-uk; do
+          test -f dist/404.html
+          test ! -d dist-server
+          for p in services web-design-chester blog/uk-software-companies-guide blog/failing-business-solutions blog/infonix-solutions-uk; do
             test -f "dist/$p/index.html" || { echo "missing dist/$p/index.html"; exit 1; }
           done
+          # Each page must arrive with its own content, not an empty <div id="root">.
+          grep -q '<div id="root"><' dist/index.html
+          grep -q 'Websites for Chester businesses' dist/web-design-chester/index.html
+          grep -q 'How Much Does UK Software Development Cost' dist/blog/uk-software-companies-guide/index.html
+          grep -q 'noindex' dist/404.html
+          ! grep -q 'rel="canonical"' dist/404.html
           grep -c "<loc>" dist/sitemap.xml
           grep -o "<title>[^<]*</title>" dist/services/index.html dist/blog/uk-software-companies-guide/index.html
           grep -q 'og:type" content="article"' dist/blog/uk-software-companies-guide/index.html

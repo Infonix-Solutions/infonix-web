@@ -29,7 +29,7 @@ const About: React.FC = () => {
         'We are a team of 20, not a one-person freelancer or a faceless corporate agency',
         'Our delivery team in India and Sri Lanka means we can offer quality at prices that work for independent businesses',
         'We specialise in rescuing projects that were started but never finished — if a previous developer let you down, we can pick it up',
-        'We are currently accepting founding client projects at preferential rates',
+        'We are taking on a small number of new client projects at preferential rates',
     ];
 
     return (

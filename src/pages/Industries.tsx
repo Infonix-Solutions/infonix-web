@@ -186,13 +186,13 @@ const Industries: React.FC = () => {
                 </div>
             </section>
 
-            {/* Founding Client Offer */}
+            {/* New Client Offer */}
             <section className="bg-background py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-surface">
                 <div className="max-w-3xl mx-auto text-center">
                     <h2 className="text-secondary font-bold tracking-widest uppercase mb-4 text-sm">Limited Availability</h2>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-primary mb-4">Become a Founding Client</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-primary mb-4">Offer for New Clients</h3>
                     <p className="text-primary/70 leading-relaxed mb-8">
-                        We are currently accepting a small number of founding client projects at preferential rates. If you are a business looking for a modern website, AI chatbot, or automation tool — get in touch now.
+                        We are taking on a small number of new client projects at preferential rates. If you are a business looking for a modern website, AI chatbot, or automation tool — get in touch now.
                     </p>
                     <Link
                         to="/contact"

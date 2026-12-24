@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
-import { RelatedArticles } from './RelatedArticles';
+import { Link } from 'react-router-dom';
 import { Calendar, Clock, ArrowLeft } from 'lucide-react';
 
 interface BlogPostPageProps {
@@ -13,7 +12,6 @@ interface BlogPostPageProps {
 }
 
 export const BlogPostPage: React.FC<BlogPostPageProps> = ({ title, date, readTime, author = 'Infonix Solutions', content }) => {
-    const { pathname } = useLocation();
     return (
         <div className="pt-20">
             {/* Hero */}
@@ -82,8 +80,6 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ title, date, readTim
                     </motion.div>
                 </div>
             </section>
-
-            <RelatedArticles exclude={pathname} heading="More articles" />
         </div>
     );
 };

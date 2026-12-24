@@ -1,12 +1,12 @@
 import React from 'react';
-import { useSEO, blogPostingJsonLd } from '../../hooks/useSEO';
+import { useSEO } from '../../hooks/useSEO';
 import { BlogPostPage } from '../../components/common/BlogPostPage';
 
 const FailingBusinessSolutions: React.FC = () => {
     useSEO({
-        title: 'Failing Business Solutions That Work',
+        title: 'Failing Business Solutions: How Software & Automation Can Save Your Company',
         description:
-            'Is your business struggling? See how custom software, automation and a better website help failing businesses cut costs and win customers again.',
+            'Is your business struggling? Discover how custom software, automation, and digital tools help failing businesses turn things around. Real solutions for real problems, from Infonix Solutions.',
         path: '/blog/failing-business-solutions',
         keywords: [
             'failing business solutions',
@@ -19,13 +19,15 @@ const FailingBusinessSolutions: React.FC = () => {
         ],
         articleDate: '2026-06-23',
         articleAuthor: 'Infonix Solutions',
-        jsonLd: blogPostingJsonLd({
+        jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
             headline: 'Failing Business Solutions: How Software & Automation Can Save Your Company',
             description:
                 'Is your business struggling? Discover how custom software, automation, and digital tools help failing businesses turn things around.',
-            path: '/blog/failing-business-solutions',
             datePublished: '2026-06-23',
-        }),
+            author: { '@type': 'Organization', name: 'Infonix Solutions' },
+        },
     });
 
     const content = (

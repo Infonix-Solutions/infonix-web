@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Monitor, MessageSquareMore, Zap, Wrench, Code, MapPin, ArrowRight, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
-import { RelatedArticles } from '../components/common/RelatedArticles';
 
 interface SubSectionGroup {
     title: string;
@@ -26,8 +25,6 @@ interface ServiceItem {
     whoFor: string;
     pricing: string;
     ctaLabel: string;
-    /** Optional link to a location page for this service. */
-    localPage?: { to: string; label: string };
     subSections?: SubSection[];
 }
 
@@ -45,9 +42,9 @@ function BulletText({ text }: { text: string }) {
 
 const Services: React.FC = () => {
     useSEO({
-        title: 'Software, Web & Automation Services',
+        title: 'Software, Web & Business Solutions — Services',
         description:
-            'Software development, web design, AI chatbots and business automation for UK businesses. Fixed prices and a UK-based team since 2018. Free quote.',
+            'Software development, website design, AI chatbots, business automation and technical rescue projects for companies in Liverpool, the North West and across the UK. Competitive fixed prices since 2018.',
         path: '/services',
         keywords: [
             'software solutions UK',
@@ -105,7 +102,6 @@ const Services: React.FC = () => {
             whoFor: 'Sole traders, local businesses, restaurants, salons, tradespeople, gyms, retailers, and anyone who currently has no website or an outdated one.',
             pricing: 'From £399',
             ctaLabel: 'Get a Quote for Your Website',
-            localPage: { to: '/web-design-chester', label: 'Web design in Chester: prices and process' },
             subSections: [
                 {
                     title: 'Digital Marketing',
@@ -369,14 +365,6 @@ const Services: React.FC = () => {
                                 </div>
                             </div>
 
-                            {service.localPage && (
-                                <p className="mb-8">
-                                    <Link to={service.localPage.to} className="inline-flex items-center gap-1 text-secondary font-semibold underline underline-offset-4">
-                                        {service.localPage.label} <ArrowRight className="w-4 h-4" />
-                                    </Link>
-                                </p>
-                            )}
-
                             <Link
                                 to="/contact"
                                 className="inline-flex items-center justify-center bg-secondary hover:bg-primary text-background font-bold py-3 px-6 sm:py-4 sm:px-8 rounded-lg shadow-md transition-all duration-300 group text-sm sm:text-base"
@@ -421,7 +409,7 @@ const Services: React.FC = () => {
                 </div>
             </section>
 
-            {/* New Client Offer */}
+            {/* Founding Client Offer */}
             <section className="bg-primary py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-3xl mx-auto text-center">
                     <motion.div
@@ -431,9 +419,9 @@ const Services: React.FC = () => {
                         transition={{ duration: 0.6 }}
                     >
                         <h2 className="text-secondary font-bold tracking-widest uppercase mb-4 text-sm">Limited Availability</h2>
-                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6">Offer for New Clients</h3>
+                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6">Become a Founding Client</h3>
                         <p className="text-base sm:text-lg text-surface/80 mb-8 leading-relaxed">
-                            We are taking on a small number of new client projects at preferential rates. If you are a business looking for a modern website, AI chatbot, or automation tool — get in touch now. You will receive our full attention, a professional result, and a price that reflects the fact that we are building a long-term relationship, not just completing a transaction.
+                            We are currently accepting a small number of founding client projects at preferential rates. If you are a business looking for a modern website, AI chatbot, or automation tool — get in touch now. You will receive our full attention, a professional result, and a price that reflects the fact that we are building a long-term relationship, not just completing a transaction.
                         </p>
                         <Link
                             to="/contact"
@@ -444,8 +432,6 @@ const Services: React.FC = () => {
                     </motion.div>
                 </div>
             </section>
-
-            <RelatedArticles />
 
             {/* UK Coverage + Final CTA */}
             <section className="bg-background py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-surface">

@@ -6,7 +6,7 @@ import { useSEO } from '../hooks/useSEO';
 
 const articles = [
     {
-        title: 'The Complete Guide to UK Software Companies in 2026',
+        title: 'The Complete Guide to UK Software Companies in 2025',
         date: 'June 2026',
         link: '/blog/uk-software-companies-guide',
         summary: [
@@ -60,9 +60,9 @@ const articles = [
 
 const Blog: React.FC = () => {
     useSEO({
-        title: 'Blog — Software & Digital Growth Tips',
+        title: 'Blog — Software, Web & Digital Growth Tips for UK Businesses',
         description:
-            'Practical advice for UK businesses on software, websites, AI chatbots, local SEO and digital growth from the Infonix Solutions team.',
+            'Practical advice for UK businesses on software solutions, websites, AI chatbots, local SEO and digital growth from Infonix Solutions — serving Liverpool, the North West and the UK.',
         path: '/blog',
         keywords: [
             'business software tips UK',

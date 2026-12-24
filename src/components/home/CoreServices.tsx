@@ -14,7 +14,7 @@ const services = [
             'Clear call to action on every page',
             'Secure with HTTPS and SSL as standard',
         ],
-        link: '/web-design-chester',
+        link: '/services',
     },
     {
         title: 'AI Chatbots',

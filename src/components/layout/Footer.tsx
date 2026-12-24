@@ -45,7 +45,6 @@ const Footer: React.FC = () => {
                             <li><Link to="/services" className="text-sm font-bold text-surface/80 hover:text-secondary transition-colors uppercase tracking-widest">Rescue Projects</Link></li>
                             <li><Link to="/uk-software-development-company" className="text-sm font-bold text-surface/80 hover:text-secondary transition-colors uppercase tracking-widest">UK Software Company</Link></li>
                             <li><Link to="/software-solutions-liverpool" className="text-sm font-bold text-surface/80 hover:text-secondary transition-colors uppercase tracking-widest">Solutions in Liverpool</Link></li>
-                            <li><Link to="/web-design-chester" className="text-sm font-bold text-surface/80 hover:text-secondary transition-colors uppercase tracking-widest">Web Design Chester</Link></li>
                         </ul>
                     </div>
 

@@ -27,9 +27,9 @@ const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
 const Contact: React.FC = () => {
     useSEO({
-        title: 'Contact Us — Get a Free Quote for Software & Business Solutions',
+        title: 'Contact Us — Free Software Quote',
         description:
-            "Get a free quote for software, web and business solutions. Call 01244 840089 or email hello@infonixsolutions.co.uk — serving Liverpool, the North West and the UK from Chester.",
+            'Get a free quote for software, web or automation work. Call 01244 840089 or email hello@infonixsolutions.co.uk. Serving Liverpool and the UK.',
         path: '/contact',
         keywords: [
             'software company Liverpool contact',

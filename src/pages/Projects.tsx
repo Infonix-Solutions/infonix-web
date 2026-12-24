@@ -74,9 +74,9 @@ const projects: Project[] = [
 
 const Projects: React.FC = () => {
     useSEO({
-        title: 'Our Work — Software & Web Solutions Portfolio',
+        title: 'Software & Web Projects Portfolio',
         description:
-            'Software and web solutions engineered by Infonix Solutions — Swiftly, GiftGrow, HighStreetDeals and Autism Connect Hub. Custom builds for businesses in Liverpool, the North West and across the UK.',
+            'Software and web projects by Infonix Solutions, including Swiftly, GiftGrow, HighStreetDeals and Autism Connect Hub. Custom builds for UK businesses.',
         path: '/projects',
         keywords: [
             'software development portfolio UK',

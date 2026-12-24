@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Code, Cloud, Smartphone, Brain, GitBranch, ShieldCheck, MapPin, CheckCircle, ArrowRight } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
+import { RelatedArticles } from '../components/common/RelatedArticles';
 
 const capabilities = [
     {
@@ -49,7 +50,7 @@ const UkSoftwareCompany: React.FC = () => {
     useSEO({
         title: 'UK Software Development Company',
         description:
-            'Infonix Solutions is a UK software development company building custom software, web platforms, AI and automation for businesses nationwide. UK-based team, fixed pricing, proven products since 2018. Get a free quote.',
+            'UK software development company building custom software, web apps, AI and automation. UK-based team, fixed pricing, since 2018. Get a free quote.',
         path: '/uk-software-development-company',
         keywords: [
             'UK software development company',
@@ -223,6 +224,8 @@ const UkSoftwareCompany: React.FC = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedArticles />
 
             {/* CTA */}
             <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-primary text-center">

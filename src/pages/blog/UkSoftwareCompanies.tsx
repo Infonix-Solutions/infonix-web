@@ -1,12 +1,13 @@
 import React from 'react';
-import { useSEO } from '../../hooks/useSEO';
+import { Link } from 'react-router-dom';
+import { useSEO, blogPostingJsonLd } from '../../hooks/useSEO';
 import { BlogPostPage } from '../../components/common/BlogPostPage';
 
 const UkSoftwareCompanies: React.FC = () => {
     useSEO({
-        title: 'The Complete Guide to UK Software Companies in 2025',
+        title: 'UK Software Companies: 2026 Guide',
         description:
-            'Discover how to choose the right UK software company for your business. Compare options, understand costs, and see why local development teams deliver better results. Guide for business owners.',
+            'How to choose a UK software company: what to look for, typical costs, questions to ask and red flags to avoid. A practical guide for business owners.',
         path: '/blog/uk-software-companies-guide',
         keywords: [
             'UK software companies',
@@ -20,15 +21,13 @@ const UkSoftwareCompanies: React.FC = () => {
         ],
         articleDate: '2026-06-23',
         articleAuthor: 'Infonix Solutions',
-        jsonLd: {
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            headline: 'The Complete Guide to UK Software Companies in 2025',
+        jsonLd: blogPostingJsonLd({
+            headline: 'The Complete Guide to UK Software Companies in 2026',
             description:
                 'Discover how to choose the right UK software company for your business. Compare options, understand costs, and see why local development teams deliver better results.',
+            path: '/blog/uk-software-companies-guide',
             datePublished: '2026-06-23',
-            author: { '@type': 'Organization', name: 'Infonix Solutions' },
-        },
+        }),
     });
 
     const content = (
@@ -95,11 +94,14 @@ const UkSoftwareCompanies: React.FC = () => {
                 Cost varies widely depending on project complexity, team experience, and timeline. As a rough guide:
             </p>
             <ul className="my-4 space-y-2 list-disc list-inside">
-                <li><strong>Simple website or tool:</strong> £5,000 — £15,000</li>
+                <li><strong>Simple bespoke tool:</strong> £5,000 — £15,000</li>
                 <li><strong>Bespoke web application:</strong> £15,000 — £50,000</li>
                 <li><strong>Complex SaaS platform:</strong> £50,000 — £200,000+</li>
                 <li><strong>Enterprise solutions:</strong> £200,000+</li>
             </ul>
+            <p>
+                These ranges are for custom-built software. A standard small business website costs much less: at Infonix Solutions, a 5-page website starts from £399, and one with an AI chatbot and booking system from £799. See our <Link to="/services" className="text-secondary font-semibold underline">services and prices</Link>.
+            </p>
             <p>
                 Cheaper is not always better. A £5,000 project from an inexperienced team can cost far more in the long run if the software breaks, scales poorly, or requires rewrites.
             </p>
@@ -151,7 +153,7 @@ const UkSoftwareCompanies: React.FC = () => {
         </>
     );
 
-    return <BlogPostPage title="The Complete Guide to UK Software Companies in 2025" date="June 23, 2026" readTime="8-10 min" content={content} />;
+    return <BlogPostPage title="The Complete Guide to UK Software Companies in 2026" date="June 23, 2026" readTime="8-10 min" content={content} />;
 };
 
 export default UkSoftwareCompanies;

@@ -1,12 +1,12 @@
 import React from 'react';
-import { useSEO } from '../../hooks/useSEO';
+import { useSEO, blogPostingJsonLd } from '../../hooks/useSEO';
 import { BlogPostPage } from '../../components/common/BlogPostPage';
 
 const InfonixSolutionsUk: React.FC = () => {
     useSEO({
-        title: 'Infonix Solutions UK — Software, Web & Business Solutions',
+        title: 'Infonix Solutions UK: Software & Web',
         description:
-            'Infonix Solutions is a UK software company based in Chester. We deliver custom software, websites, AI chatbots and automation for businesses in Liverpool, the North West and across the UK since 2018.',
+            'Infonix Solutions is a UK software company in Chester building custom software, websites, AI chatbots and automation for businesses since 2018.',
         path: '/blog/infonix-solutions-uk',
         keywords: [
             'Infonix Solutions UK',
@@ -18,15 +18,13 @@ const InfonixSolutionsUk: React.FC = () => {
         ],
         articleDate: '2026-06-23',
         articleAuthor: 'Infonix Solutions',
-        jsonLd: {
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
+        jsonLd: blogPostingJsonLd({
             headline: 'Infonix Solutions UK — Software, Web & Business Solutions',
             description:
                 'Infonix Solutions is a UK software company based in Chester delivering custom software, websites, AI and automation.',
+            path: '/blog/infonix-solutions-uk',
             datePublished: '2026-06-23',
-            author: { '@type': 'Organization', name: 'Infonix Solutions' },
-        },
+        }),
     });
 
     const content = (

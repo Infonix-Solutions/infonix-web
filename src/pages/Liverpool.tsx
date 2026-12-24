@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Code, Monitor, MessageSquareMore, Zap, MapPin, CheckCircle, ArrowRight } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
+import { RelatedArticles } from '../components/common/RelatedArticles';
 
 const solutions = [
     {
@@ -41,9 +42,9 @@ const reasons = [
 
 const Liverpool: React.FC = () => {
     useSEO({
-        title: 'Software, Web & Business Solutions in Liverpool',
+        title: 'Software Solutions Liverpool',
         description:
-            'Looking for software, web or business solutions in Liverpool? Infonix Solutions builds custom software, websites, AI chatbots and automation for businesses across Liverpool, Merseyside and the North West. Free quote.',
+            'Software, web and business solutions in Liverpool: custom software, websites, AI chatbots and automation for Merseyside businesses. Free quote.',
         path: '/software-solutions-liverpool',
         keywords: [
             'software solutions Liverpool',
@@ -192,6 +193,8 @@ const Liverpool: React.FC = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedArticles />
 
             {/* CTA */}
             <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-primary text-center">

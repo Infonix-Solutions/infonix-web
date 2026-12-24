@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import { useSEO } from '../hooks/useSEO';
 import TrustIndicators from '../components/home/TrustIndicators';
@@ -13,9 +13,9 @@ import heroVideo from '../assets/Website_hero_video.mp4';
 
 const Home: React.FC = () => {
     useSEO({
-        title: 'Software, Web & Business Solutions in Liverpool & the UK',
+        title: 'Software & Web Solutions Liverpool, UK',
         description:
-            'Infonix Solutions delivers software solutions, business solutions, websites, AI chatbots and automation for companies in Liverpool, the North West and across the UK. Get a free quote today.',
+            'Custom software, websites, AI chatbots and automation for businesses in Liverpool, the North West and across the UK. Get a free quote today.',
         path: '/',
         keywords: [
             'UK software companies',
@@ -115,6 +115,26 @@ const Home: React.FC = () => {
         visible: { opacity: 1, y: 0 }
     };
 
+    // The hero video is a blurred background (3.3 MB). Load it only after the page has
+    // finished loading, and skip it on small screens, data-saver and reduced-motion,
+    // so it never competes with the page's first paint.
+    const [showVideo, setShowVideo] = useState(false);
+    useEffect(() => {
+        const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+        if (saveData) return;
+        if (!window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) return;
+        let timer: number | undefined;
+        const start = () => {
+            timer = window.setTimeout(() => setShowVideo(true), 1500);
+        };
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true });
+        return () => {
+            window.removeEventListener('load', start);
+            if (timer !== undefined) window.clearTimeout(timer);
+        };
+    }, []);
+
     return (
         <div
             className="bg-background"
@@ -140,14 +160,17 @@ const Home: React.FC = () => {
                     className="absolute inset-0 z-0 w-full h-full pointer-events-none"
                 >
                     <div className="absolute inset-0 w-full h-full grayscale-[0.2] blur-[4px]">
-                        <video
-                            src={heroVideo}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            className="w-full h-full object-cover"
-                        />
+                        {showVideo && (
+                            <video
+                                src={heroVideo}
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                                aria-hidden="true"
+                                className="w-full h-full object-cover"
+                            />
+                        )}
                         {/* Soft overlay to ensure text readability */}
                         <div className="absolute inset-0 bg-background/40 backdrop-blur-md"></div>
                     </div>
